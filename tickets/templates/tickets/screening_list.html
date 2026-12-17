@@ -1,0 +1,11 @@
+{% extends "tickets/base.html" %}
+{% block title %}Сеансы — CinemaManager{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">РАСПИСАНИЕ</p><h1>Киносеансы</h1><p>Выберите сеанс, чтобы перейти к бронированию мест.</p></div><a class="button" href="{% url 'screening_create' %}">＋ Создать сеанс</a></div>
+<form class="search" method="get"><input name="q" value="{{ query }}" placeholder="Поиск по названию фильма"><button class="button">Найти</button></form>
+<div class="cards">
+{% for screening in screenings %}
+<article class="screen-card"><div class="movie-icon">▶</div><div class="screen-info"><h3>{{ screening.movie.title }}</h3><p>{{ screening.movie.genre }} · {{ screening.movie.duration }} мин. · {{ screening.movie.age_rating }}</p><p>{{ screening.starts_at|date:"d.m.Y H:i" }} · {{ screening.hall.name }}</p></div><div class="screen-price"><strong>{{ screening.price }} ₽</strong><a class="button small" href="{% url 'seat_selection' screening.pk %}">Выбрать места</a></div></article>
+{% empty %}<div class="panel empty">Подходящих сеансов нет. Добавьте первый сеанс.</div>{% endfor %}
+</div>
+{% endblock %}

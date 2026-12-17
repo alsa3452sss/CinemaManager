@@ -1,0 +1,67 @@
+
+{% extends "tickets/base.html" %}
+{% block title %}Фильмы — КиноМир{% endblock %}
+{% block content %}
+
+<div class="page-head">
+    <div>
+        <p class="eyebrow">КАТАЛОГ</p>
+        <h1>Фильмы</h1>
+        <p>Список фильмов, доступных для показа.</p>
+    </div>
+    <a class="button" href="{% url 'movie_create' %}">＋ Добавить фильм</a>
+</div>
+
+<form class="search" method="get">
+    <input name="q" value="{{ query }}" placeholder="Название или жанр">
+    <button class="button">Найти</button>
+</form>
+
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Постер</th>
+                    <th>Название</th>
+                    <th>Жанр</th>
+                    <th>Длительность</th>
+                    <th>Возраст</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for movie in movies %}
+                <tr>
+                    <td>
+                        {% if movie.poster_url %}
+                            <img src="{{ movie.poster_url }}"
+                                 alt="{{ movie.title }}"
+                                 style="width: 75px; height: 110px; object-fit: cover; border-radius: 8px;">
+                        {% else %}
+                            Нет постера
+                        {% endif %}
+                    </td>
+                    <td>
+                        <strong>{{ movie.title }}</strong>
+                        <small>{{ movie.description|default:"Описание не добавлено"|truncatechars:75 }}</small>
+                    </td>
+                    <td>{{ movie.genre }}</td>
+                    <td>{{ movie.duration }} мин.</td>
+                    <td>{{ movie.age_rating }}</td>
+                    <td class="actions">
+                        <a href="{% url 'movie_edit' movie.pk %}">Изменить</a>
+                        <a class="danger-link" href="{% url 'movie_delete' movie.pk %}">Удалить</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="empty">Фильмы не найдены.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+{% endblock %}

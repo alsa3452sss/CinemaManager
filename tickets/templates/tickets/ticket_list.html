@@ -1,0 +1,13 @@
+{% extends "tickets/base.html" %}
+{% block title %}Билеты — CinemaManager{% endblock %}
+{% block content %}
+<div class="page-head"><div><p class="eyebrow">ПРОДАЖИ</p><h1>Билеты и бронирования</h1><p>Поиск и управление статусами оформленных билетов.</p></div></div>
+<form class="search" method="get"><input name="q" value="{{ query }}" placeholder="Покупатель, телефон или фильм"><button class="button">Найти</button></form>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>№</th><th>Покупатель</th><th>Фильм / сеанс</th><th>Место</th><th>Цена</th><th>Статус</th><th>Действия</th></tr></thead><tbody>
+{% for ticket in tickets %}<tr><td>{{ ticket.id }}</td><td>{{ ticket.booking.customer_name }}<small>{{ ticket.booking.phone }}</small></td><td>{{ ticket.screening.movie.title }}<small>{{ ticket.screening.starts_at|date:"d.m.Y H:i" }}</small></td><td>{{ ticket.seat.row_no }} ряд, {{ ticket.seat.seat_no }}</td><td>{{ ticket.price }} ₽</td><td><span class="status {{ ticket.booking.status }}">{{ ticket.booking.get_status_display }}</span></td><td class="actions">
+{% if ticket.booking.status == "reserved" %}<form method="post" action="{% url 'booking_status' ticket.booking.pk 'paid' %}">{% csrf_token %}<button class="text-button">Оплатить</button></form>{% endif %}
+{% if ticket.booking.status != "cancelled" %}<form method="post" action="{% url 'booking_status' ticket.booking.pk 'cancelled' %}">{% csrf_token %}<button class="text-button danger-link">Отменить</button></form>{% endif %}
+</td></tr>
+{% empty %}<tr><td colspan="7" class="empty">Билеты не найдены.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CinemaManager{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'tickets/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{% url 'dashboard' %}">Cinema<span>Manager</span></a>
+  <nav>
+    <a href="{% url 'movie_list' %}">Фильмы</a>
+    <a href="{% url 'screening_list' %}">Сеансы</a>
+    <a href="{% url 'ticket_list' %}">Билеты</a>
+    <a href="{% url 'statistics' %}">Статистика</a>
+    <a href="/admin/">Администрирование</a>
+  </nav>
+</header>
+<main class="container">
+  {% if messages %}
+    {% for message in messages %}<div class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Учёт билетов в кинотеатре · CinemaManager</footer>
+</body>
+</html>

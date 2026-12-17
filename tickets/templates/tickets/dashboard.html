@@ -1,0 +1,23 @@
+{% extends "tickets/base.html" %}
+{% block title %}Главная — CinemaManager{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</p><h1>Добро пожаловать в CinemaManager</h1>
+  <p>Управление фильмами, расписанием и продажей билетов в одном месте.</p></div>
+  <a class="button light" href="{% url 'screening_create' %}">＋ Создать сеанс</a>
+</section>
+<div class="stats-grid">
+  <article class="stat"><span>Фильмов в каталоге</span><strong>{{ movie_count }}</strong></article>
+  <article class="stat"><span>Предстоящих сеансов</span><strong>{{ screening_count }}</strong></article>
+  <article class="stat"><span>Оформлено билетов</span><strong>{{ ticket_count }}</strong></article>
+  <article class="stat"><span>Выручка</span><strong>{{ revenue }} ₽</strong></article>
+</div>
+<section class="panel">
+  <div class="section-head"><h2>Последние билеты</h2><a href="{% url 'ticket_list' %}">Все билеты →</a></div>
+  <div class="table-wrap"><table><thead><tr><th>№</th><th>Фильм</th><th>Покупатель</th><th>Место</th><th>Статус</th></tr></thead><tbody>
+  {% for ticket in recent_tickets %}
+  <tr><td>{{ ticket.id }}</td><td>{{ ticket.screening.movie.title }}</td><td>{{ ticket.booking.customer_name }}</td><td>{{ ticket.seat.row_no }} ряд, {{ ticket.seat.seat_no }} место</td><td><span class="status {{ ticket.booking.status }}">{{ ticket.booking.get_status_display }}</span></td></tr>
+  {% empty %}<tr><td colspan="5" class="empty">Пока билетов нет. Создайте сеанс и оформите первое бронирование.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}
